@@ -3571,7 +3571,6 @@ export function App() {
   useEffect(() => {
     const syncStateFromUrl = () => {
       const rawHash = window.location.hash;
-      const hash = rawHash.toLowerCase();
       isHandlingHistoryPopRef.current = true;
       window.setTimeout(() => {
         isHandlingHistoryPopRef.current = false;
@@ -4092,14 +4091,8 @@ export function App() {
 
   // Vehicle Information & Gallery Modal State
   const [modalPerspectiveIdx, setModalPerspectiveIdx] = useState<number>(0);
-  const [modalPickupBranch, setModalPickupBranch] = useState<string>(
-    'Toril, Davao City Showroom (PRK. 5 Sirawan)'
-  );
 
-  // Footer Newsletter & Interactive Showroom Map State
-  const [newsletterEmail, setNewsletterEmail] = useState<string>('');
-  const [newsletterAgreed, setNewsletterAgreed] = useState<boolean>(false);
-  const [newsletterSubmitted, setNewsletterSubmitted] = useState<boolean>(false);
+  // Interactive Showroom Map State
   const [activeFooterMapBranchId, setActiveFooterMapBranchId] = useState<string>('toril');
 
   // Stitch Verified Rider Telemetry & Showroom Reviews State
@@ -10195,10 +10188,12 @@ export function App() {
           if (matched) openProductPreviewModal(matched);
         }}
         onSearchCatalog={(query) => {
-          setCatalogSearchQuery(query);
+          setSearchQuery(query);
           navigateToProductsPage('all');
         }}
-        onBrowseCategory={(cat) => navigateToProductsPage(cat)}
+        onBrowseCategory={(cat) =>
+          navigateToProductsPage(cat === 'on-sale' ? 'all' : cat)
+        }
         onOpenAuth={(mode) => openAuthModal(mode)}
         onOpenFavorites={() => navigateToFavoritesPage()}
         onOpenBookVisit={() => setShowPromoModal(true)}

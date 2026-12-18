@@ -129,7 +129,6 @@ export const FavoritesProfilePage: React.FC<FavoritesProfilePageProps> = ({
   allShowroomVehicles = [],
   localSubmittedReviews = [],
   onDeleteLocalReview,
-  onOpenReviewsPage,
   recentSearches = [],
   savedSearches = [],
   onOpenAuthModal,

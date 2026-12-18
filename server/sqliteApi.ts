@@ -6910,7 +6910,7 @@ Return STRICT JSON with this exact schema:
       }
 
       const forceRefresh =
-        parsedUrl.searchParams.get('refresh') === '1' && Boolean(getSessionFromRequest(req));
+        urlObj.searchParams.get('refresh') === '1' && Boolean(getSessionFromRequest(req));
 
       const cachedRow = db
         .prepare('SELECT payload_json, fetched_at FROM google_reviews_cache WHERE place_id = ?')
