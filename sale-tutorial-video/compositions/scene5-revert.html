@@ -1,0 +1,148 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: #0e0e10;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      padding: 96px 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .step-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .step-tag {
+      background: #10b981;
+      color: #052e16;
+      padding: 12px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+    }
+    .step-title {
+      font-size: 46px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .toggle-box {
+      background: #18181b;
+      border: 3px solid #27272a;
+      padding: 44px 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .camp-name {
+      font-size: 46px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .camp-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      color: #a1a1aa;
+      margin-top: 10px;
+    }
+    .switch-btn {
+      padding: 24px 44px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      background: #10b981;
+      color: #ffffff;
+      border: 3px solid #34d399;
+    }
+    .reverted-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .rev-card {
+      background: #18181b;
+      border: 2px solid #27272a;
+      padding: 28px 32px;
+    }
+    .rev-model {
+      font-size: 24px;
+      font-weight: 800;
+      color: #d4d4d8;
+    }
+    .rev-price {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 38px;
+      font-weight: 900;
+      color: #10b981;
+      margin-top: 10px;
+    }
+    .rev-note {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      color: #a1a1aa;
+      margin-top: 6px;
+    }
+    .outro {
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #f4f4f5;
+    }
+    .outro span {
+      color: #dc2626;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-revert" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="step-bar">
+      <div id="s5-tag" class="step-tag">STEP 04 OF 04</div>
+      <div id="s5-title" class="step-title">WHEN CHRISTMAS ENDS: 1-CLICK REVERT</div>
+    </div>
+    <div id="toggle-box" class="toggle-box">
+      <div>
+        <div class="camp-name">CHRISTMAS SALE 2026</div>
+        <div class="camp-sub">Flip OFF anytime — or let the End Date expire automatically</div>
+      </div>
+      <div id="switch-btn" class="switch-btn">OFF (PAUSED)</div>
+    </div>
+    <div class="reverted-row">
+      <div id="r1" class="rev-card">
+        <div class="rev-model">Yamaha NMAX 155</div>
+        <div class="rev-price">₱119,000.00</div>
+        <div class="rev-note">✓ ORIGINAL PRICE RESTORED</div>
+      </div>
+      <div id="r2" class="rev-card">
+        <div class="rev-model">Honda Click 160</div>
+        <div class="rev-price">₱85,000.00</div>
+        <div class="rev-note">✓ ORIGINAL PRICE RESTORED</div>
+      </div>
+      <div id="r3" class="rev-card">
+        <div class="rev-model">Kawasaki Versys 650</div>
+        <div class="rev-price">₱265,000.00</div>
+        <div class="rev-note">✓ ORIGINAL PRICE RESTORED</div>
+      </div>
+    </div>
+    <div id="outro-line" class="outro">
+      ZERO MANUAL EDITING • <span>ZERO PRICE MISTAKES</span> • MOTO LOCKER
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.from(["#s5-tag", "#s5-title"], { y: 20, opacity: 0, duration: 0.4, stagger: 0.1, ease: "power3.out" }, 0.1);
+    tl.from("#toggle-box", { y: 26, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.5);
+    tl.to("#switch-btn", { backgroundColor: "#3f3f46", borderColor: "#71717a", scale: 1.05, duration: 0.3 }, 1.2);
+    tl.to("#switch-btn", { scale: 1, duration: 0.2 }, 1.5);
+    tl.from(["#r1", "#r2", "#r3"], { y: 28, opacity: 0, duration: 0.45, stagger: 0.2, ease: "power3.out" }, 1.7);
+    tl.from("#outro-line", { y: 20, opacity: 0, duration: 0.45, ease: "power3.out" }, 2.7);
+    tl.to({}, { duration: 6 }, 0);
+    window.__timelines["scene-revert"] = tl;
+    tl.seek(0);
+  </script>
+</template>

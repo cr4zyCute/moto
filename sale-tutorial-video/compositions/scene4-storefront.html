@@ -1,0 +1,184 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: #ffffff;
+      color: #111111;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      padding: 86px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .step-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .step-tag {
+      background: #dc2626;
+      color: #ffffff;
+      padding: 12px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .step-title {
+      font-size: 44px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .filter-strip {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .f-pill {
+      padding: 14px 24px;
+      border: 2px solid #d4d4d8;
+      background: #f9fafb;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .f-pill.hot {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+    }
+    .f-pill.hot span {
+      background: #dc2626;
+      padding: 4px 10px;
+      margin-left: 10px;
+    }
+    .cards {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .card {
+      border: 3px solid #111111;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fafafa;
+    }
+    .badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      padding: 8px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+    .brand {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #71717a;
+      text-transform: uppercase;
+    }
+    .model {
+      font-size: 36px;
+      font-weight: 900;
+      margin-top: 6px;
+      line-height: 1.15;
+    }
+    .price-box {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 2px solid #e5e7eb;
+    }
+    .strike {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #71717a;
+      text-decoration: line-through;
+    }
+    .sale {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 48px;
+      font-weight: 900;
+      color: #dc2626;
+      margin-top: 6px;
+    }
+    .save {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 8px 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 800;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-storefront" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="step-bar">
+      <div id="s4-tag" class="step-tag">STEP 03 OF 04</div>
+      <div id="s4-title" class="step-title">LIVE ON THE STOREFRONT AUTOMATICALLY</div>
+    </div>
+    <div class="filter-strip">
+      <div class="f-pill">ALL VEHICLES (31)</div>
+      <div id="pill-sale" class="f-pill hot">ON SALE / PROMO <span>3</span></div>
+      <div class="f-pill">SEARCH &amp; FAVORITES SYNCED</div>
+    </div>
+    <div class="cards">
+      <div id="c1" class="card">
+        <div>
+          <div class="badge">CHRISTMAS SALE • -10%</div>
+          <div class="brand">YAMAHA</div>
+          <div class="model">NMAX 155 ABS</div>
+        </div>
+        <div class="price-box">
+          <div class="strike">₱119,000.00</div>
+          <div class="sale">₱107,100.00</div>
+          <div class="save">YOU SAVE ₱11,900 (10% OFF)</div>
+        </div>
+      </div>
+      <div id="c2" class="card">
+        <div>
+          <div class="badge">CHRISTMAS SALE • SAVE ₱5,001</div>
+          <div class="brand">HONDA</div>
+          <div class="model">CLICK 160 STD</div>
+        </div>
+        <div class="price-box">
+          <div class="strike">₱85,000.00</div>
+          <div class="sale">₱79,999.00</div>
+          <div class="save">YOU SAVE ₱5,001 (6% OFF)</div>
+        </div>
+      </div>
+      <div id="c3" class="card">
+        <div>
+          <div class="badge">CHRISTMAS SALE • SAVE ₱15,000</div>
+          <div class="brand">KAWASAKI</div>
+          <div class="model">VERSYS 650 TOURING</div>
+        </div>
+        <div class="price-box">
+          <div class="strike">₱265,000.00</div>
+          <div class="sale">₱250,000.00</div>
+          <div class="save">YOU SAVE ₱15,000 (6% OFF)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.from(["#s4-tag", "#s4-title"], { y: 20, opacity: 0, duration: 0.4, stagger: 0.1, ease: "power3.out" }, 0.1);
+    tl.from("#pill-sale", { scale: 0.9, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.5);
+    tl.from(["#c1", "#c2", "#c3"], { y: 40, opacity: 0, duration: 0.5, stagger: 0.25, ease: "power3.out" }, 0.9);
+    tl.to({}, { duration: 6 }, 0);
+    window.__timelines["scene-storefront"] = tl;
+    tl.seek(0);
+  </script>
+</template>

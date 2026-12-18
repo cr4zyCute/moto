@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "historyId": "ca46097e-1506-4066-908b-bed9c33a0d45",
+  "currentRevision": "7fb6f1df-a6a1-4edf-aa9c-44ba8a88e0c6",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "compositions/scene1-intro.html": {
+      "hash": "62c43f110fc1b46fe4d53e55f83f35bff5fc50481f1dcba1323cbfaad8f1989a",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\62\\62c43f110fc1b46fe4d53e55f83f35bff5fc50481f1dcba1323cbfaad8f1989a"
+    },
+    "compositions/scene2-create.html": {
+      "hash": "4d54d7eb28343cf147a3aec6affa9c80827fb10d3760ff2c7ebb02a6bb364abc",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\4d\\4d54d7eb28343cf147a3aec6affa9c80827fb10d3760ff2c7ebb02a6bb364abc"
+    },
+    "compositions/scene3-picker.html": {
+      "hash": "c569aa827e58cd6dceb74fff62b7c7dd7124fb9c8d4325c9da9c194114d5baaa",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\c5\\c569aa827e58cd6dceb74fff62b7c7dd7124fb9c8d4325c9da9c194114d5baaa"
+    },
+    "compositions/scene4-storefront.html": {
+      "hash": "47dcaca5a62f2f4226519536e827635293cef63a04f77a321b6ca365a77b0d3f",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\47\\47dcaca5a62f2f4226519536e827635293cef63a04f77a321b6ca365a77b0d3f"
+    },
+    "compositions/scene5-revert.html": {
+      "hash": "a5e31b46f1eb6b0987730fc7c6f4c82d2d3507ed86b8f89011df0cc6e036a200",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\a5\\a5e31b46f1eb6b0987730fc7c6f4c82d2d3507ed86b8f89011df0cc6e036a200"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "2272d0f9ed63807313966d1839106f00654c20fd14ba2794b1a657dca3b39472",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\22\\2272d0f9ed63807313966d1839106f00654c20fd14ba2794b1a657dca3b39472"
+    },
+    "meta.json": {
+      "hash": "a99b5c5e2322b64dead3b7414a7f15a5aed6c8e40b9387bf3823ea4261f07f24",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\a9\\a99b5c5e2322b64dead3b7414a7f15a5aed6c8e40b9387bf3823ea4261f07f24"
+    },
+    "package.json": {
+      "hash": "0fb930fa386ca083e87ccdd54b589d938f731fd1edda036d51e73e28b349e7d1",
+      "content": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\0f\\0fb930fa386ca083e87ccdd54b589d938f731fd1edda036d51e73e28b349e7d1"
+    }
+  },
+  "revisions": {
+    "679bd943-082a-4633-8c82-c9e8b3986412": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797370058571,
+      "endedAt": 1797370058581,
+      "files": {
+        "compositions/scene1-intro.html": {
+          "before": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\fa\\fa3b043edee43520625d6099e0e66536ea48fc3dd4a2b7a501aab77d302ccd92",
+          "after": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\62\\62c43f110fc1b46fe4d53e55f83f35bff5fc50481f1dcba1323cbfaad8f1989a"
+        },
+        "index.html": {
+          "before": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\41\\41bf36a745ca0c5bb64aabc187798a8c07fbd83498fb05ca7eab721bf0d49bcc",
+          "after": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\f6\\f6b0951bd3043bad1997bce7ce45e39d48053b22fab4366521d709d44d4f34cc"
+        }
+      }
+    },
+    "7fb6f1df-a6a1-4edf-aa9c-44ba8a88e0c6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797370117917,
+      "endedAt": 1797370117920,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\f6\\f6b0951bd3043bad1997bce7ce45e39d48053b22fab4366521d709d44d4f34cc",
+          "after": "C:\\Users\\crzyc\\.cache\\hyperframes\\history\\ca46097e-1506-4066-908b-bed9c33a0d45\\blobs\\22\\2272d0f9ed63807313966d1839106f00654c20fd14ba2794b1a657dca3b39472"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "010332aa-2913-49f6-892f-aedd7305001d"
+    },
+    "revisions": {
+      "679bd943-082a-4633-8c82-c9e8b3986412": [
+        {
+          "id": "1400f9cc-1bc7-448b-9b13-44a742b8b852",
+          "scope": "project",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797370070436,
+          "contentHash": "5771435727c6f7c9310f8c75a4b3eb9569c8e95c18dbdf67ed64c32bb5c14e01",
+          "revision": "679bd943-082a-4633-8c82-c9e8b3986412",
+          "inputFingerprint": "a70bc96a4de4a1a9c10c64d1feb509d4f590511f47179239989862f71d1445e7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ccb80b41-dac2-4171-97fb-ab9e99479c2c"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "010332aa-2913-49f6-892f-aedd7305001d",
+        "scope": "project",
+        "report": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\.hyperframes\\artifacts\\checks\\010332aa-2913-49f6-892f-aedd7305001d.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797370039005,
+        "contentHash": "08bf8f298701511bc47b14bec641d28963674f6b4d8f247c3c515a7d60e7cb69",
+        "revision": null,
+        "inputFingerprint": "e98ecba84131a88abaa5c082bd2b6d2c56bef9c19c27aad7e463d45003a709a3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "ccb80b41-dac2-4171-97fb-ab9e99479c2c",
+      "completedAt": 1797370173172,
+      "output": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\moto-sale-tutorial.mp4",
+      "status": "completed",
+      "revision": "7fb6f1df-a6a1-4edf-aa9c-44ba8a88e0c6"
+    },
+    "retainedRevisions": [
+      "7fb6f1df-a6a1-4edf-aa9c-44ba8a88e0c6"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: radial-gradient(circle at 20% 20%, #241315 0%, #0e0e10 62%);
+      color: #ffffff;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 110px 140px;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .content {
+      position: relative;
+      z-index: 2;
+      max-width: 1480px;
+    }
+    .kicker {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 34px;
+    }
+    .headline {
+      font-size: 104px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .headline span {
+      color: #dc2626;
+    }
+    .subhead {
+      font-size: 36px;
+      color: #d4d4d8;
+      line-height: 1.4;
+      max-width: 1240px;
+      margin-bottom: 56px;
+    }
+    .pills {
+      display: flex;
+      gap: 24px;
+    }
+    .pill {
+      padding: 20px 30px;
+      background: #18181b;
+      border: 2px solid #27272a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #f4f4f5;
+    }
+    .pill strong {
+      color: #10b981;
+      margin-right: 10px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-intro" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+    <div class="grid-bg"></div>
+    <div class="content">
+      <div id="intro-kicker" class="kicker">MOTO LOCKER ADMIN TUTORIAL</div>
+      <h1 id="intro-title" class="headline">HOW TO RUN A <span>CHRISTMAS SALE</span> IN 4 EASY STEPS</h1>
+      <p id="intro-sub" class="subhead">Put selected motorcycles &amp; cars on sale without ever overwriting your regular base prices.</p>
+      <div class="pills">
+        <div id="pill-1" class="pill"><strong>01</strong>PICK ONLY SELECTED UNITS</div>
+        <div id="pill-2" class="pill"><strong>02</strong>% OFF, ₱ OFF, OR EXACT PRICE</div>
+        <div id="pill-3" class="pill"><strong>03</strong>1-CLICK AUTO-REVERT</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#intro-kicker", { scale: 0.96 }, { scale: 1, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo("#intro-title", { y: 12 }, { y: 0, duration: 0.45, ease: "power3.out" }, 0);
+    tl.from("#intro-sub", { y: 20, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.25);
+    tl.from(["#pill-1", "#pill-2", "#pill-3"], { y: 24, opacity: 0, duration: 0.45, stagger: 0.15, ease: "power3.out" }, 0.7);
+    tl.to({}, { duration: 5 }, 0);
+    window.__timelines["scene-intro"] = tl;
+    tl.seek(0);
+  </script>
+</template>

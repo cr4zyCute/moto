@@ -1,0 +1,231 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: #f4f4f5;
+      color: #111111;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      padding: 80px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .step-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .step-tag {
+      background: #111111;
+      color: #ffffff;
+      padding: 12px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .step-title {
+      font-size: 42px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 28px;
+    }
+    .panel {
+      background: #ffffff;
+      border: 3px solid #111111;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .panel-hdr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 19px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #dc2626;
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+    }
+    .chip {
+      padding: 12px 16px;
+      background: #f9fafb;
+      border: 2px solid #d4d4d8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #52525b;
+    }
+    .pick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border: 2px solid #e5e7eb;
+      background: #ffffff;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .pick-row.selected {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    .check {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 900;
+      margin-right: 16px;
+      font-size: 18px;
+    }
+    .check.empty {
+      background: #ffffff;
+      border: 2px solid #a1a1aa;
+      color: transparent;
+    }
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .tbl th {
+      background: #111111;
+      color: #ffffff;
+      text-align: left;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+    .tbl td {
+      padding: 20px 16px;
+      border-bottom: 2px solid #e5e7eb;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .old-p {
+      color: #71717a;
+      text-decoration: line-through;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .new-p {
+      color: #dc2626;
+      font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 24px;
+    }
+    .rule-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      background: #f4f4f5;
+      border: 1px solid #d4d4d8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .tip-bar {
+      background: #111111;
+      color: #ffffff;
+      padding: 18px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .tip-bar span {
+      color: #10b981;
+      margin-right: 12px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-picker" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+    <div class="step-bar">
+      <div id="s3-tag" class="step-tag">STEP 02 OF 04</div>
+      <div id="s3-title" class="step-title">PICK SELECTED PRODUCTS &amp; PREVIEW LIVE PRICES</div>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <div class="panel-hdr">FAST MULTI-PRODUCT PICKER (FILTER &amp; TICK)</div>
+        <div class="filter-row">
+          <div class="chip">Search SKU / Brand...</div>
+          <div class="chip">Category: All Units</div>
+        </div>
+        <div id="pick-1" class="pick-row selected">
+          <div><span class="check">✓</span>Yamaha NMAX 155</div>
+          <span>₱119,000</span>
+        </div>
+        <div id="pick-2" class="pick-row selected">
+          <div><span class="check">✓</span>Honda Click 160</div>
+          <span>₱85,000</span>
+        </div>
+        <div id="pick-3" class="pick-row selected">
+          <div><span class="check">✓</span>Kawasaki Versys 650</div>
+          <span>₱265,000</span>
+        </div>
+        <div id="pick-4" class="pick-row">
+          <div><span class="check empty">✓</span>Suzuki Raider R150 (Untouched)</div>
+          <span>₱85,000</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-hdr">BEFORE → AFTER PREVIEW &amp; CUSTOM OVERRIDES</div>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Base</th>
+              <th>Rule</th>
+              <th>Sale Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="prev-1">
+              <td>Yamaha NMAX 155</td>
+              <td class="old-p">₱119,000</td>
+              <td><span class="rule-pill">Default -10%</span></td>
+              <td class="new-p">₱107,100</td>
+            </tr>
+            <tr id="prev-2">
+              <td>Honda Click 160</td>
+              <td class="old-p">₱85,000</td>
+              <td><span class="rule-pill">Exact Price</span></td>
+              <td class="new-p">₱79,999</td>
+            </tr>
+            <tr id="prev-3">
+              <td>Kawasaki Versys 650</td>
+              <td class="old-p">₱265,000</td>
+              <td><span class="rule-pill">₱15,000 Off</span></td>
+              <td class="new-p">₱250,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="s3-tip" class="tip-bar">
+      <span>PRO SHORTCUT:</span>You can also check boxes directly inside 02 // VEHICLE INVENTORY and click "ADD TO SALE"!
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.from(["#s3-tag", "#s3-title"], { y: 20, opacity: 0, duration: 0.4, stagger: 0.1, ease: "power3.out" }, 0.1);
+    tl.from(["#pick-1", "#pick-2", "#pick-3", "#pick-4"], { x: -30, opacity: 0, duration: 0.4, stagger: 0.25, ease: "power2.out" }, 0.5);
+    tl.from(["#prev-1", "#prev-2", "#prev-3"], { x: 30, opacity: 0, duration: 0.45, stagger: 0.45, ease: "power3.out" }, 1.6);
+    tl.from("#s3-tip", { y: 24, opacity: 0, duration: 0.45, ease: "power3.out" }, 3.4);
+    tl.to({}, { duration: 7 }, 0);
+    window.__timelines["scene-picker"] = tl;
+    tl.seek(0);
+  </script>
+</template>

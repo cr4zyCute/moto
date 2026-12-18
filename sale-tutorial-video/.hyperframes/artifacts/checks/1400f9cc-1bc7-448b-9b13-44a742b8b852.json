@@ -1,0 +1,1334 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 10,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene1-intro.html\" is missing `data-composition-id`.",
+        "selector": "#scene-intro",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene2-create.html\" is missing `data-composition-id`.",
+        "selector": "#scene-create",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene3-picker.html\" is missing `data-composition-id`.",
+        "selector": "#scene-picker",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene4-storefront.html\" is missing `data-composition-id`.",
+        "selector": "#scene-storefront",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene5-revert.html\" is missing `data-composition-id`.",
+        "selector": "#scene-revert",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: sfmono-regular. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\compositions\\scene1-intro.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: sfmono-regular. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\compositions\\scene2-create.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: sfmono-regular. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\compositions\\scene3-picker.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: sfmono-regular. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\compositions\\scene4-storefront.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: sfmono-regular. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\crzyc\\OneDrive\\Desktop\\star\\My Document\\project\\Moto\\sale-tutorial-video\\compositions\\scene5-revert.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      }
+    ],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_not_painted",
+        "severity": "error",
+        "time": 15,
+        "selector": "span.check.empty",
+        "message": "Text paints with an effectively transparent fill (-webkit-text-fill-color / color), so its glyphs are invisible.",
+        "rect": {
+          "left": 60.25,
+          "top": 478,
+          "right": 73.73,
+          "bottom": 498,
+          "width": 13.48,
+          "height": 20
+        },
+        "text": "✓",
+        "fixHint": "Set an explicit, opaque `color` on the text — and an explicit `-webkit-text-fill-color` if an ancestor makes the fill transparent. If the transparency is intentional gradient text, add `background-clip: text`.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-picker.html",
+        "bbox": {
+          "x": 60.25,
+          "y": 478,
+          "width": 13.48,
+          "height": 20
+        },
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      }
+    ],
+    "duration": 30,
+    "samples": [
+      1.667,
+      5,
+      8.333,
+      11.667,
+      15,
+      18.333,
+      21.667,
+      25,
+      28.333
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.09:1; WCAG AA requires 3:1.",
+        "text": "HOW TO RUN A CHRISTMAS SALE IN 4 EASY STEPS",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(14,14,16)",
+        "ratio": 1.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(95,95,95)",
+        "large": true,
+        "selector": "#intro-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-intro.html",
+        "bbox": {
+          "x": 0,
+          "y": 87,
+          "width": 1480,
+          "height": 212.15625
+        },
+        "time": 1.667,
+        "times": [
+          1.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.09:1; WCAG AA requires 3:1.",
+        "text": "OPEN 06 // SALE CAMPAIGNS & SET YOUR RULE",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(14,14,16)",
+        "ratio": 1.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(95,95,95)",
+        "large": true,
+        "selector": "#s2-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-create.html",
+        "bbox": {
+          "x": 861.125,
+          "y": 0,
+          "width": 1058.875,
+          "height": 53
+        },
+        "time": 8.333,
+        "times": [
+          8.333
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.09:1; WCAG AA requires 3:1.",
+        "text": "PICK SELECTED PRODUCTS & PREVIEW LIVE PRICES",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(14,14,16)",
+        "ratio": 1.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(95,95,95)",
+        "large": true,
+        "selector": "#s3-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-picker.html",
+        "bbox": {
+          "x": 805.234375,
+          "y": 2.5,
+          "width": 1114.765625,
+          "height": 48
+        },
+        "time": 15,
+        "times": [
+          15
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.09:1; WCAG AA requires 3:1.",
+        "text": "LIVE ON THE STOREFRONT AUTOMATICALLY",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(14,14,16)",
+        "ratio": 1.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(95,95,95)",
+        "large": true,
+        "selector": "#s4-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-storefront.html",
+        "bbox": {
+          "x": 918.3125,
+          "y": 1,
+          "width": 1001.6875,
+          "height": 51
+        },
+        "time": 21.667,
+        "times": [
+          21.667
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.09:1; WCAG AA requires 3:1.",
+        "text": "WHEN CHRISTMAS ENDS: 1-CLICK REVERT",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(14,14,16)",
+        "ratio": 1.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(95,95,95)",
+        "large": true,
+        "selector": "#s5-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5-revert.html",
+        "bbox": {
+          "x": 932.46875,
+          "y": 0,
+          "width": 987.53125,
+          "height": 53
+        },
+        "time": 28.333,
+        "times": [
+          28.333
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.19:1; WCAG AA requires 3:1.",
+        "text": "CHRISTMAS SALE 2026",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(24,24,27)",
+        "ratio": 1.19,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(101,101,101)",
+        "large": true,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5-revert.html",
+        "bbox": {
+          "x": 55,
+          "y": 100,
+          "width": 778.8125,
+          "height": 53
+        },
+        "time": 28.333,
+        "times": [
+          28.333
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.667,
+      8.333,
+      15,
+      21.667,
+      28.333
+    ],
+    "checked": 109,
+    "passed": 103
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"MOTO LOCKER ADMIN TUTORIAL\" at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "MOTO LOCKER ADMIN TUTORIAL",
+        "selector": "#intro-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-intro.html",
+        "bbox": {
+          "x": 32.69,
+          "y": 12.58,
+          "width": 417.35,
+          "height": 27.84
+        },
+        "time": 0,
+        "times": [
+          0,
+          0.875,
+          0.875,
+          1,
+          1,
+          1.125,
+          1.125
+        ],
+        "fontPx": 21.12,
+        "floorPx": 28,
+        "seconds": 5,
+        "elements": [
+          {
+            "selector": "#intro-kicker",
+            "text": "MOTO LOCKER ADMIN TUTORIAL",
+            "fontPx": 21.12,
+            "time": 0,
+            "seconds": 5
+          },
+          {
+            "selector": "#pill-1",
+            "text": "PICK ONLY SELECTED UNITS",
+            "fontPx": 22,
+            "time": 0.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#pill-1 > strong:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 22,
+            "time": 0.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#pill-2",
+            "text": "% OFF, ₱ OFF, OR EXACT PRICE",
+            "fontPx": 22,
+            "time": 1,
+            "seconds": 4
+          },
+          {
+            "selector": "#pill-2 > strong:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 22,
+            "time": 1,
+            "seconds": 4
+          },
+          {
+            "selector": "#pill-3",
+            "text": "1-CLICK AUTO-REVERT",
+            "fontPx": 22,
+            "time": 1.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#pill-3 > strong:nth-of-type(1)",
+            "text": "03",
+            "fontPx": 22,
+            "time": 1.125,
+            "seconds": 3.875
+          }
+        ]
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 30 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.38 s (1.50–4.88 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 1.5,
+        "seconds": 3.375,
+        "floorSeconds": 3,
+        "until": 4.875
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 23 text elements stay under it for 0.5 s or more, the smallest \"Campaign Name\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Campaign Name",
+        "selector": "#f1 > label:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-create.html",
+        "bbox": {
+          "x": 439,
+          "y": 209.37,
+          "width": 124.81,
+          "height": 21
+        },
+        "time": 6.875,
+        "times": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5.25,
+          5.5,
+          5.5,
+          6.875,
+          6.875,
+          7.25,
+          7.25,
+          7.5,
+          7.5,
+          7.875,
+          7.875
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 4.125,
+        "elements": [
+          {
+            "selector": "#f1 > label:nth-of-type(1)",
+            "text": "Campaign Name",
+            "fontPx": 16,
+            "time": 6.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#f2 > label:nth-of-type(1)",
+            "text": "Storefront Badge Text",
+            "fontPx": 16,
+            "time": 7.25,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#f3 > label:nth-of-type(1)",
+            "text": "Default Discount Rule",
+            "fontPx": 16,
+            "time": 7.5,
+            "seconds": 3.5
+          },
+          {
+            "selector": "#f4 > label:nth-of-type(1)",
+            "text": "Activation & Auto-Revert Schedule",
+            "fontPx": 16,
+            "time": 7.875,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#btn-new-sale",
+            "text": "+ NEW SALE CAMPAIGN",
+            "fontPx": 16.92,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "div.sidebar > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "DASHBOARD",
+            "fontPx": 18,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "div.sidebar > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "01",
+            "fontPx": 18,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "div.sidebar > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "PRODUCTS",
+            "fontPx": 18,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "div.sidebar > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "02",
+            "fontPx": 18,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "div.sidebar > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "HERO SLIDES",
+            "fontPx": 18,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "div.sidebar > div:nth-of-type(4) > span:nth-of-type(2)",
+            "text": "03",
+            "fontPx": 18,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "div.sidebar > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "SHORT REELS",
+            "fontPx": 18,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "div.sidebar > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "04",
+            "fontPx": 18,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "div.sidebar > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "SITE PROFILE",
+            "fontPx": 18,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "div.sidebar > div:nth-of-type(6) > span:nth-of-type(2)",
+            "text": "05",
+            "fontPx": 18,
+            "time": 5,
+            "seconds": 6
+          },
+          {
+            "selector": "#nav-sales > span:nth-of-type(1)",
+            "text": "SALE CAMPAIGNS",
+            "fontPx": 18,
+            "time": 5.5,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#nav-sales > span:nth-of-type(2)",
+            "text": "06",
+            "fontPx": 18,
+            "time": 5.5,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s2-tag",
+            "text": "STEP 01 OF 04",
+            "fontPx": 22,
+            "time": 5.25,
+            "seconds": 5.75
+          },
+          {
+            "selector": "#f1 > div:nth-of-type(1)",
+            "text": "Christmas Sale 2026",
+            "fontPx": 24,
+            "time": 6.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#f2 > div:nth-of-type(1)",
+            "text": "CHRISTMAS SALE",
+            "fontPx": 24,
+            "time": 7.25,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#f3 > div:nth-of-type(1)",
+            "text": "10% OFF (or ₱ Fixed Off)",
+            "fontPx": 24,
+            "time": 7.5,
+            "seconds": 3.5
+          },
+          {
+            "selector": "div.val.live",
+            "text": "ON (ACTIVE) • Dec 16 → Dec 26",
+            "fontPx": 24,
+            "time": 7.875,
+            "seconds": 3.125
+          },
+          {
+            "selector": "div.brand-hdr",
+            "text": "JMC CARMOTO ADMIN",
+            "fontPx": 26,
+            "time": 5,
+            "seconds": 6
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 31 text elements stay under it for 0.5 s or more, the smallest \"Default -10%\" at 15 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Default -10%",
+        "selector": "#prev-1 > td:nth-of-type(3) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-picker.html",
+        "bbox": {
+          "x": 1454.87,
+          "y": 203,
+          "width": 108,
+          "height": 20
+        },
+        "time": 12.75,
+        "times": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11.25,
+          11.625,
+          11.625,
+          11.875,
+          11.875,
+          12.125,
+          12.125,
+          12.375,
+          12.375,
+          12.75,
+          12.75,
+          12.75,
+          12.75,
+          13.25,
+          13.25,
+          13.25,
+          13.25,
+          13.625,
+          13.625,
+          13.625,
+          13.625,
+          14.5,
+          14.5
+        ],
+        "fontPx": 15,
+        "floorPx": 28,
+        "seconds": 5.25,
+        "elements": [
+          {
+            "selector": "#prev-1 > td:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Default -10%",
+            "fontPx": 15,
+            "time": 12.75,
+            "seconds": 5.25
+          },
+          {
+            "selector": "#prev-2 > td:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Exact Price",
+            "fontPx": 15,
+            "time": 13.25,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#prev-3 > td:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "₱15,000 Off",
+            "fontPx": 15,
+            "time": 13.625,
+            "seconds": 4.375
+          },
+          {
+            "selector": "table.tbl > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(1)",
+            "text": "Vehicle",
+            "fontPx": 16,
+            "time": 11,
+            "seconds": 7
+          },
+          {
+            "selector": "table.tbl > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(2)",
+            "text": "Base",
+            "fontPx": 16,
+            "time": 11,
+            "seconds": 7
+          },
+          {
+            "selector": "table.tbl > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(3)",
+            "text": "Rule",
+            "fontPx": 16,
+            "time": 11,
+            "seconds": 7
+          },
+          {
+            "selector": "table.tbl > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(4)",
+            "text": "Sale Price",
+            "fontPx": 16,
+            "time": 11,
+            "seconds": 7
+          },
+          {
+            "selector": "div.filter-row > div:nth-of-type(1)",
+            "text": "Search SKU / Brand...",
+            "fontPx": 17,
+            "time": 11,
+            "seconds": 7
+          },
+          {
+            "selector": "div.filter-row > div:nth-of-type(2)",
+            "text": "Category: All Units",
+            "fontPx": 17,
+            "time": 11,
+            "seconds": 7
+          },
+          {
+            "selector": "div.split > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "FAST MULTI-PRODUCT PICKER (FILTER & TICK)",
+            "fontPx": 19,
+            "time": 11,
+            "seconds": 7
+          },
+          {
+            "selector": "div.split > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "BEFORE → AFTER PREVIEW & CUSTOM OVERRIDES",
+            "fontPx": 19,
+            "time": 11,
+            "seconds": 7
+          },
+          {
+            "selector": "#s3-tip",
+            "text": "You can also check boxes directly inside 02 // VEHICLE INVENTORY and click \"ADD TO SALE\"!",
+            "fontPx": 19,
+            "time": 14.5,
+            "seconds": 3.5
+          },
+          {
+            "selector": "#s3-tip > span:nth-of-type(1)",
+            "text": "PRO SHORTCUT:",
+            "fontPx": 19,
+            "time": 14.5,
+            "seconds": 3.5
+          },
+          {
+            "selector": "#prev-1 > td:nth-of-type(1)",
+            "text": "Yamaha NMAX 155",
+            "fontPx": 20,
+            "time": 12.75,
+            "seconds": 5.25
+          },
+          {
+            "selector": "#prev-1 > td:nth-of-type(2)",
+            "text": "₱119,000",
+            "fontPx": 20,
+            "time": 12.75,
+            "seconds": 5.25
+          },
+          {
+            "selector": "#prev-1 > td:nth-of-type(4)",
+            "text": "₱107,100",
+            "fontPx": 20,
+            "time": 12.75,
+            "seconds": 5.25
+          },
+          {
+            "selector": "#prev-2 > td:nth-of-type(1)",
+            "text": "Honda Click 160",
+            "fontPx": 20,
+            "time": 13.25,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#prev-2 > td:nth-of-type(2)",
+            "text": "₱85,000",
+            "fontPx": 20,
+            "time": 13.25,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#prev-2 > td:nth-of-type(4)",
+            "text": "₱79,999",
+            "fontPx": 20,
+            "time": 13.25,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#prev-3 > td:nth-of-type(1)",
+            "text": "Kawasaki Versys 650",
+            "fontPx": 20,
+            "time": 13.625,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#prev-3 > td:nth-of-type(2)",
+            "text": "₱265,000",
+            "fontPx": 20,
+            "time": 13.625,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#prev-3 > td:nth-of-type(4)",
+            "text": "₱250,000",
+            "fontPx": 20,
+            "time": 13.625,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#pick-1 > div:nth-of-type(1)",
+            "text": "Yamaha NMAX 155",
+            "fontPx": 21,
+            "time": 11.625,
+            "seconds": 6.375
+          },
+          {
+            "selector": "#pick-1 > span:nth-of-type(1)",
+            "text": "₱119,000",
+            "fontPx": 21,
+            "time": 11.625,
+            "seconds": 6.375
+          },
+          {
+            "selector": "#pick-2 > div:nth-of-type(1)",
+            "text": "Honda Click 160",
+            "fontPx": 21,
+            "time": 11.875,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#pick-2 > span:nth-of-type(1)",
+            "text": "₱85,000",
+            "fontPx": 21,
+            "time": 11.875,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#pick-3 > div:nth-of-type(1)",
+            "text": "Kawasaki Versys 650",
+            "fontPx": 21,
+            "time": 12.125,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#pick-3 > span:nth-of-type(1)",
+            "text": "₱265,000",
+            "fontPx": 21,
+            "time": 12.125,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#pick-4 > div:nth-of-type(1)",
+            "text": "Suzuki Raider R150 (Untouched)",
+            "fontPx": 21,
+            "time": 12.375,
+            "seconds": 5.625
+          },
+          {
+            "selector": "#pick-4 > span:nth-of-type(1)",
+            "text": "₱85,000",
+            "fontPx": 21,
+            "time": 12.375,
+            "seconds": 5.625
+          },
+          {
+            "selector": "#s3-tag",
+            "text": "STEP 02 OF 04",
+            "fontPx": 22,
+            "time": 11.25,
+            "seconds": 6.75
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 17 text elements stay under it for 0.5 s or more, the smallest \"CHRISTMAS SALE • -10%\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CHRISTMAS SALE • -10%",
+        "selector": "#c1 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-storefront.html",
+        "bbox": {
+          "x": 51,
+          "y": 169.38,
+          "width": 228.48,
+          "height": 21
+        },
+        "time": 19,
+        "times": [
+          18,
+          18,
+          18.25,
+          18.625,
+          18.625,
+          19,
+          19,
+          19,
+          19,
+          19.25,
+          19.25,
+          19.25,
+          19.25,
+          19.5,
+          19.5,
+          19.5,
+          19.5
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 5,
+        "elements": [
+          {
+            "selector": "#c1 > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "CHRISTMAS SALE • -10%",
+            "fontPx": 16,
+            "time": 19,
+            "seconds": 5
+          },
+          {
+            "selector": "#c1 > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "YOU SAVE ₱11,900 (10% OFF)",
+            "fontPx": 16,
+            "time": 19,
+            "seconds": 5
+          },
+          {
+            "selector": "#c2 > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "CHRISTMAS SALE • SAVE ₱5,001",
+            "fontPx": 16,
+            "time": 19.25,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#c2 > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "YOU SAVE ₱5,001 (6% OFF)",
+            "fontPx": 16,
+            "time": 19.25,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#c3 > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "CHRISTMAS SALE • SAVE ₱15,000",
+            "fontPx": 16,
+            "time": 19.5,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#c3 > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "YOU SAVE ₱15,000 (6% OFF)",
+            "fontPx": 16,
+            "time": 19.5,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#c1 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "YAMAHA",
+            "fontPx": 18,
+            "time": 19,
+            "seconds": 5
+          },
+          {
+            "selector": "#c2 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "HONDA",
+            "fontPx": 18,
+            "time": 19.25,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#c3 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "KAWASAKI",
+            "fontPx": 18,
+            "time": 19.5,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#pill-sale",
+            "text": "ON SALE / PROMO",
+            "fontPx": 18.63,
+            "time": 18.625,
+            "seconds": 5.375
+          },
+          {
+            "selector": "#pill-sale > span:nth-of-type(1)",
+            "text": "3",
+            "fontPx": 18.63,
+            "time": 18.625,
+            "seconds": 5.375
+          },
+          {
+            "selector": "div.filter-strip > div:nth-of-type(1)",
+            "text": "ALL VEHICLES (31)",
+            "fontPx": 19,
+            "time": 18,
+            "seconds": 6
+          },
+          {
+            "selector": "div.filter-strip > div:nth-of-type(3)",
+            "text": "SEARCH & FAVORITES SYNCED",
+            "fontPx": 19,
+            "time": 18,
+            "seconds": 6
+          },
+          {
+            "selector": "#s4-tag",
+            "text": "STEP 03 OF 04",
+            "fontPx": 22,
+            "time": 18.25,
+            "seconds": 5.75
+          },
+          {
+            "selector": "#c1 > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "₱119,000.00",
+            "fontPx": 24,
+            "time": 19,
+            "seconds": 5
+          },
+          {
+            "selector": "#c2 > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "₱85,000.00",
+            "fontPx": 24,
+            "time": 19.25,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#c3 > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "₱265,000.00",
+            "fontPx": 24,
+            "time": 19.5,
+            "seconds": 4.5
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.00 s (19.88–23.88 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 19.875,
+        "seconds": 4,
+        "floorSeconds": 3,
+        "until": 23.875
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 10 text elements stay under it for 0.5 s or more, the smallest \"✓ ORIGINAL PRICE RESTORED\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "✓ ORIGINAL PRICE RESTORED",
+        "selector": "#r1 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5-revert.html",
+        "bbox": {
+          "x": 34,
+          "y": 367.4,
+          "width": 242.39,
+          "height": 21
+        },
+        "time": 25.875,
+        "times": [
+          24.25,
+          24.625,
+          25.875,
+          25.875,
+          26,
+          26,
+          26.25,
+          26.25,
+          26.875,
+          26.875
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 4.125,
+        "elements": [
+          {
+            "selector": "#r1 > div:nth-of-type(3)",
+            "text": "✓ ORIGINAL PRICE RESTORED",
+            "fontPx": 16,
+            "time": 25.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#r2 > div:nth-of-type(3)",
+            "text": "✓ ORIGINAL PRICE RESTORED",
+            "fontPx": 16,
+            "time": 26,
+            "seconds": 4
+          },
+          {
+            "selector": "#r3 > div:nth-of-type(3)",
+            "text": "✓ ORIGINAL PRICE RESTORED",
+            "fontPx": 16,
+            "time": 26.25,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#s5-tag",
+            "text": "STEP 04 OF 04",
+            "fontPx": 22,
+            "time": 24.25,
+            "seconds": 5.75
+          },
+          {
+            "selector": "div.camp-sub",
+            "text": "Flip OFF anytime — or let the End Date expire automatically",
+            "fontPx": 22,
+            "time": 24.625,
+            "seconds": 5.375
+          },
+          {
+            "selector": "#r1 > div:nth-of-type(1)",
+            "text": "Yamaha NMAX 155",
+            "fontPx": 24,
+            "time": 25.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#r2 > div:nth-of-type(1)",
+            "text": "Honda Click 160",
+            "fontPx": 24,
+            "time": 26,
+            "seconds": 4
+          },
+          {
+            "selector": "#r3 > div:nth-of-type(1)",
+            "text": "Kawasaki Versys 650",
+            "fontPx": 24,
+            "time": 26.25,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#outro-line",
+            "text": "ZERO MANUAL EDITING • • MOTO LOCKER",
+            "fontPx": 26,
+            "time": 26.875,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#outro-line > span:nth-of-type(1)",
+            "text": "ZERO PRICE MISTAKES",
+            "fontPx": 26,
+            "time": 26.875,
+            "seconds": 3.125
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 240
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

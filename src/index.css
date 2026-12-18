@@ -1,0 +1,731 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-accent: #dc2626;
+    --ease-snappy-butter: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring-snap: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    text-rendering: optimizeSpeed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body,
+  #root {
+    @apply font-hanken antialiased bg-[#131313] text-[#e5e2e1];
+    caret-color: var(--surface-accent);
+    overflow-x: clip;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  ::selection {
+    background-color: #dc2626;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
+  vertical-align: middle;
+  line-height: 1;
+  user-select: none;
+}
+
+.material-symbols-filled {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  flex-shrink: 0;
+  vertical-align: middle;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 1.5px #ffffff;
+  color: transparent;
+}
+
+.text-stroke-red {
+  -webkit-text-stroke: 1.5px #dc2626;
+  color: transparent;
+}
+
+.text-stroke-dark {
+  -webkit-text-stroke: 1.5px #121215;
+  color: transparent;
+}
+
+.text-stroke-thin {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.7);
+  color: transparent;
+}
+
+/* Exact dark diagonal carbon speed-line hero banner from the chosen Stitch design */
+.carbon-speed-banner {
+  background-color: #0e0e10;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(34, 34, 38, 0.55) 0%, rgba(10, 10, 12, 0.96) 80%),
+    repeating-linear-gradient(
+      -60deg,
+      transparent 0px,
+      transparent 15px,
+      rgba(255, 255, 255, 0.038) 15px,
+      rgba(255, 255, 255, 0.038) 30px
+    );
+}
+
+.banner-side-vignette {
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.78) 0%,
+    transparent 22%,
+    transparent 78%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+}
+
+/* Smooth physical horizontal carousel track motion without any clipping */
+.hero-slider-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-slider-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Staggered kinetic entrance motion for active slide elements */
+.slide-item-enter-left {
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), opacity 520ms ease-out;
+}
+
+.slide-item-enter-right {
+  transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1) 80ms, opacity 560ms ease-out 80ms;
+}
+
+.slide-watermark-parallax {
+  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1), opacity 650ms ease-out;
+}
+
+.tile-bottom-scrim {
+  background-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.15) 25%,
+    transparent 50%
+  );
+}
+
+.group:hover .tile-bottom-scrim {
+  background-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.38) 0%,
+    rgba(0, 0, 0, 0.08) 25%,
+    transparent 50%
+  );
+}
+
+/* Matte Black & Crimson Red Brand Spotlight Banner (matches JMC CarMoto brand theme) */
+.brand-spotlight-banner {
+  background-color: #111113;
+  border-top: 2px solid #dc2626;
+  border-bottom: 2px solid #dc2626;
+  background-image:
+    radial-gradient(
+      ellipse at 52% 50%,
+      rgba(220, 38, 38, 0.34) 0%,
+      rgba(153, 27, 27, 0.22) 30%,
+      rgba(20, 20, 23, 0.92) 66%,
+      rgba(12, 12, 14, 0.99) 100%
+    ),
+    linear-gradient(90deg, #0b0b0d 0%, #18181b 24%, #2a1215 52%, #18181b 78%, #0b0b0d 100%);
+}
+
+.floating-moto-cutout {
+  filter: drop-shadow(0 20px 18px rgba(8, 14, 22, 0.65));
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-moto-cutout:hover {
+  transform: translateY(-6px) scale(1.05);
+}
+
+.squad-scrim-overlay {
+  background-image:
+    linear-gradient(90deg, rgba(10, 10, 12, 0.92) 0%, rgba(10, 10, 12, 0.35) 45%, rgba(10, 10, 12, 0.25) 70%, rgba(10, 10, 12, 0.88) 100%),
+    linear-gradient(to top, rgba(10, 10, 12, 0.95) 0%, transparent 45%, rgba(10, 10, 12, 0.65) 100%);
+}
+
+/* Smooth infinite looping motorcycle brand logo marquee */
+@keyframes moto-logo-loop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.moto-logo-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background-color: #ffffff;
+}
+
+.moto-logo-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  will-change: transform;
+  animation: moto-logo-loop 26s linear infinite;
+}
+
+.moto-logo-marquee-viewport:hover .moto-logo-marquee-track {
+  animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.moto-desc-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #a1a1aa #f4f4f5;
+}
+
+.moto-desc-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.moto-desc-scrollbar::-webkit-scrollbar-track {
+  background: #f4f4f5;
+}
+
+.moto-desc-scrollbar::-webkit-scrollbar-thumb {
+  background: #a1a1aa;
+  border-radius: 3px;
+}
+
+.moto-desc-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #dc2626;
+}
+
+/* =====================================================================
+   MODERN 2026 MOTION SYSTEM: VIEW TRANSITIONS & HARDWARE-ACCELERATED EASING
+   ===================================================================== */
+
+/* Native View Transitions for Page & Catalog Routing */
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes vt-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: 220ms cubic-bezier(0.4, 0, 1, 1) both vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 320ms cubic-bezier(0.16, 1, 0.3, 1) both vt-slide-in;
+}
+
+/* Performance-optimized below-the-fold section containment (skips off-screen layout/paint during scroll) */
+.moto-scroll-reveal {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
+}
+
+/* Smooth Upward Scroll-Reveal Motion for Homepage New Arrivals */
+@keyframes new-arrival-rise-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.new-arrival-anim-section .new-arrival-reveal-header,
+.new-arrival-anim-section .new-arrival-reveal-card {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+}
+
+.new-arrival-anim-section.is-in-view .new-arrival-reveal-header {
+  opacity: 1;
+  transform: none;
+  animation: new-arrival-rise-up 560ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+.new-arrival-anim-section.is-in-view .new-arrival-reveal-card {
+  opacity: 1;
+  transform: none;
+  animation: new-arrival-rise-up 620ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* Choreographed Showroom Fleet Banner Scroll Motion */
+@keyframes fleet-slide-from-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fleet-slide-from-right {
+  from {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fleet-vehicles-roll-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fleet-metallic-sheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-24deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(260%, 0, 0) skewX(-24deg);
+  }
+}
+
+.fleet-anim-section .fleet-anim-left {
+  opacity: 0;
+  transform: translate3d(-40px, 0, 0);
+}
+
+.fleet-anim-section .fleet-anim-right {
+  opacity: 0;
+  transform: translate3d(40px, 0, 0);
+}
+
+.fleet-anim-section .fleet-anim-center {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.92);
+}
+
+.fleet-anim-section.is-in-view .fleet-anim-left {
+  opacity: 1;
+  transform: none;
+  animation: fleet-slide-from-left 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.fleet-anim-section.is-in-view .fleet-anim-center {
+  opacity: 1;
+  transform: none;
+  animation: fleet-vehicles-roll-in 780ms cubic-bezier(0.16, 1, 0.3, 1) 90ms backwards;
+}
+
+.fleet-anim-section.is-in-view .fleet-anim-right {
+  opacity: 1;
+  transform: none;
+  animation: fleet-slide-from-right 640ms cubic-bezier(0.16, 1, 0.3, 1) 170ms backwards;
+}
+
+.fleet-sheen-bar {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fleet-sheen-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+}
+
+.fleet-anim-section.is-in-view .fleet-sheen-bar::after {
+  animation: fleet-metallic-sheen 1100ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+/* Homepage About Us Section: Side Slide-In + Center Pop-Up Scroll Motion */
+@keyframes about-header-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes about-slide-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes about-slide-right {
+  from {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes about-center-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.about-anim-section .about-anim-header {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+.about-anim-section .about-anim-left {
+  opacity: 0;
+  transform: translate3d(-44px, 0, 0);
+}
+
+.about-anim-section .about-anim-right {
+  opacity: 0;
+  transform: translate3d(44px, 0, 0);
+}
+
+.about-anim-section .about-anim-center-pop {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.88);
+}
+
+.about-anim-section.is-in-view .about-anim-header {
+  opacity: 1;
+  transform: none;
+  animation: about-header-rise 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.about-anim-section.is-in-view .about-anim-left {
+  opacity: 1;
+  transform: none;
+  animation: about-slide-left 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--about-delay, 80ms) backwards;
+}
+
+.about-anim-section.is-in-view .about-anim-right {
+  opacity: 1;
+  transform: none;
+  animation: about-slide-right 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--about-delay, 80ms) backwards;
+}
+
+.about-anim-section.is-in-view .about-anim-center-pop {
+  opacity: 1;
+  transform: none;
+  animation: about-center-pop 700ms cubic-bezier(0.175, 0.885, 0.32, 1.15) 140ms backwards;
+}
+
+/* Tactile Card & Product Hover Physics (no permanent will-change layer bloat) */
+.moto-card-hover {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms ease;
+}
+
+.moto-card-hover:hover {
+  transform: translateY(-4px);
+}
+
+/* Tactile Mechanical Button Micro-Interactions */
+.moto-btn-tactile {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 180ms ease,
+              color 180ms ease,
+              border-color 180ms ease;
+}
+
+.moto-btn-tactile:hover {
+  transform: translateY(-1.5px);
+}
+
+.moto-btn-tactile:active {
+  transform: scale(0.97) translateY(0);
+}
+
+/* Modal Pop-In Motion */
+@keyframes modal-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.93) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.moto-modal-spring {
+  animation: modal-pop-in 340ms cubic-bezier(0.175, 0.885, 0.32, 1.15) both;
+}
+
+/* Individual Vehicle Detail Page Choreographed Animations */
+@keyframes detail-bar-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes detail-gallery-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 12px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes detail-photo-swap {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes detail-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes detail-spec-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.detail-bar-enter {
+  animation: detail-bar-drop 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.detail-gallery-enter {
+  animation: detail-gallery-reveal 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.detail-photo-swap {
+  animation: detail-photo-swap 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.detail-stagger-item {
+  animation: detail-rise-in 520ms cubic-bezier(0.16, 1, 0.3, 1) var(--detail-delay, 0ms) both;
+}
+
+.detail-spec-card {
+  animation: detail-spec-pop 420ms cubic-bezier(0.16, 1, 0.3, 1) var(--detail-delay, 0ms) both;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease;
+}
+
+.detail-spec-card:hover {
+  transform: translateY(-2px);
+  border-color: #111111;
+  background-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Safe-area padding & container-query responsive card utilities */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.admin-card-container {
+  container-type: inline-size;
+}
+
+@container (max-width: 340px) {
+  .admin-card-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Real Data-Fetching Skeleton Shimmer Utilities (Light & Dark Surfaces) */
+@keyframes moto-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-light {
+  background-color: #e5e7eb;
+  background-image: linear-gradient(
+    90deg,
+    #e5e7eb 0%,
+    #f3f4f6 40%,
+    #f9fafb 50%,
+    #f3f4f6 60%,
+    #e5e7eb 100%
+  );
+  background-size: 200% 100%;
+  animation: moto-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-dark {
+  background-color: #18181c;
+  background-image: linear-gradient(
+    90deg,
+    #18181c 0%,
+    #25252c 40%,
+    #2e2e37 50%,
+    #25252c 60%,
+    #18181c 100%
+  );
+  background-size: 200% 100%;
+  animation: moto-skeleton-shimmer 1.5s ease-in-out infinite;
+}

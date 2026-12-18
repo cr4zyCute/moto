@@ -1,0 +1,191 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: #f4f4f5;
+      color: #111111;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      padding: 86px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .step-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .step-tag {
+      background: #111111;
+      color: #ffffff;
+      padding: 12px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .step-title {
+      font-size: 46px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+    .app-frame {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      border: 3px solid #111111;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .sidebar {
+      background: #111111;
+      color: #d4d4d8;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .brand-hdr {
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.05em;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #27272a;
+      margin-bottom: 10px;
+    }
+    .nav-item {
+      padding: 16px 18px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .nav-item.active {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+    .workspace {
+      padding: 36px 42px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background: #f9fafb;
+    }
+    .ws-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ws-h2 {
+      font-size: 32px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .btn-primary {
+      background: #dc2626;
+      color: #ffffff;
+      padding: 16px 28px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .form-card {
+      background: #ffffff;
+      border: 2px solid #111111;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .field label {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #52525b;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .field .val {
+      padding: 18px 20px;
+      border: 2px solid #d4d4d8;
+      background: #f9fafb;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 24px;
+      font-weight: 800;
+      color: #111111;
+    }
+    .field .val.highlight {
+      border-color: #dc2626;
+      background: #fef2f2;
+      color: #dc2626;
+    }
+    .field .val.live {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #047857;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-create" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="step-bar">
+      <div id="s2-tag" class="step-tag">STEP 01 OF 04</div>
+      <div id="s2-title" class="step-title">OPEN 06 // SALE CAMPAIGNS &amp; SET YOUR RULE</div>
+    </div>
+    <div class="app-frame">
+      <div class="sidebar">
+        <div class="brand-hdr">JMC CARMOTO ADMIN</div>
+        <div class="nav-item"><span>DASHBOARD</span><span>01</span></div>
+        <div class="nav-item"><span>PRODUCTS</span><span>02</span></div>
+        <div class="nav-item"><span>HERO SLIDES</span><span>03</span></div>
+        <div class="nav-item"><span>SHORT REELS</span><span>04</span></div>
+        <div class="nav-item"><span>SITE PROFILE</span><span>05</span></div>
+        <div id="nav-sales" class="nav-item active"><span>SALE CAMPAIGNS</span><span>06</span></div>
+      </div>
+      <div class="workspace">
+        <div class="ws-head">
+          <div class="ws-h2">06 // SALE CAMPAIGNS</div>
+          <div id="btn-new-sale" class="btn-primary">+ NEW SALE CAMPAIGN</div>
+        </div>
+        <div id="form-card" class="form-card">
+          <div id="f1" class="field">
+            <label>Campaign Name</label>
+            <div class="val">Christmas Sale 2026</div>
+          </div>
+          <div id="f2" class="field">
+            <label>Storefront Badge Text</label>
+            <div class="val highlight">CHRISTMAS SALE</div>
+          </div>
+          <div id="f3" class="field">
+            <label>Default Discount Rule</label>
+            <div class="val highlight">10% OFF (or ₱ Fixed Off)</div>
+          </div>
+          <div id="f4" class="field">
+            <label>Activation &amp; Auto-Revert Schedule</label>
+            <div class="val live">ON (ACTIVE) • Dec 16 → Dec 26</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.from(["#s2-tag", "#s2-title"], { y: 20, opacity: 0, duration: 0.4, stagger: 0.1, ease: "power3.out" }, 0.1);
+    tl.from("#nav-sales", { x: -24, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.4);
+    tl.fromTo("#btn-new-sale", { scale: 0.94 }, { scale: 1.05, duration: 0.25, ease: "power2.out" }, 0.9);
+    tl.to("#btn-new-sale", { scale: 1, duration: 0.2 }, 1.15);
+    tl.from("#form-card", { y: 36, opacity: 0, duration: 0.45, ease: "power3.out" }, 1.35);
+    tl.from(["#f1", "#f2", "#f3", "#f4"], { y: 22, opacity: 0, duration: 0.4, stagger: 0.35, ease: "power2.out" }, 1.7);
+    tl.to({}, { duration: 6 }, 0);
+    window.__timelines["scene-create"] = tl;
+    tl.seek(0);
+  </script>
+</template>
