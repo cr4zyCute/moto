@@ -2249,12 +2249,22 @@ function isSameOriginRequest(req: IncomingMessage): boolean {
     .split(',')[0]
     ?.trim()
     .toLowerCase();
-  const allowedHosts = new Set([host, forwardedHost].filter(Boolean));
+  const extraAllowedHosts = String(
+    process.env.ALLOWED_ORIGIN_HOSTS || 'jmc-carmoto.pages.dev'
+  )
+    .split(',')
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean);
+  const allowedHosts = new Set([host, forwardedHost, ...extraAllowedHosts].filter(Boolean));
   if (allowedHosts.size === 0) return false;
   const origin = String(req.headers.origin || '').trim();
   if (origin) {
     try {
-      return allowedHosts.has(new URL(origin).host.toLowerCase());
+      const originHost = new URL(origin).host.toLowerCase();
+      return (
+        allowedHosts.has(originHost) ||
+        originHost.endsWith('.jmc-carmoto.pages.dev')
+      );
     } catch {
       return false;
     }
@@ -2262,7 +2272,11 @@ function isSameOriginRequest(req: IncomingMessage): boolean {
   const referer = String(req.headers.referer || '').trim();
   if (referer) {
     try {
-      return allowedHosts.has(new URL(referer).host.toLowerCase());
+      const refHost = new URL(referer).host.toLowerCase();
+      return (
+        allowedHosts.has(refHost) ||
+        refHost.endsWith('.jmc-carmoto.pages.dev')
+      );
     } catch {
       return false;
     }
@@ -4921,7 +4935,7 @@ function runNewArrivalAutoExpiry(overrideDays?: number): number {
 // ==========================================
 // 4. VITE SERVER API MIDDLEWARE
 // ==========================================
-async function handleApiRequest(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
+export async function handleApiRequest(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
   await tursoReadyPromise;
   const urlObj = new URL(req.url || '/', 'http://localhost');
   const pathname = urlObj.pathname;
