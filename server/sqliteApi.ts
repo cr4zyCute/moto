@@ -2212,9 +2212,16 @@ const tursoReadyPromise: Promise<void> = USE_TURSO_CLOUD_ONLY
       const prodCount = (
         db.prepare('SELECT COUNT(*) AS cnt FROM products').get() as { cnt: number }
       ).cnt;
+      const adminCount = (
+        db.prepare('SELECT COUNT(*) AS cnt FROM admin_users').get() as { cnt: number }
+      ).cnt;
       if (prodCount === 0) {
         seedDatabaseIfNeeded();
         scheduleTursoSync();
+      } else if (adminCount === 0) {
+        seedDatabaseIfNeeded();
+        scheduleTursoSync(['admin_users', 'audit_logs']);
+        console.log('[Turso] Seeded missing admin_users account and scheduled sync');
       }
       if (st.connected) {
         console.log(`[Turso] Cloud-only mode active over TLS (${st.host}) — ${prodCount} products loaded`);
