@@ -2641,8 +2641,10 @@ export function AdminPortal({ onExitToStorefront, onDatabaseChanged }: AdminPort
 
   const handleUploadPopupModalPoster = async (file: File) => {
     setUploadingPopupImage(true);
+    popupDirtyRef.current = true;
     try {
       await handleFileUpload(file, (uploadedUrl) => {
+        popupDirtyRef.current = true;
         setEditingPopupItem((prev) => (prev ? { ...prev, image: uploadedUrl } : prev));
         setPopupAnnouncementDraft((prev) => ({
           ...prev,
@@ -2657,8 +2659,10 @@ export function AdminPortal({ onExitToStorefront, onDatabaseChanged }: AdminPort
 
   const handleUploadPopupModalFrame = async (file: File) => {
     setUploadingPopupImage(true);
+    popupDirtyRef.current = true;
     try {
       await handleFileUpload(file, (uploadedUrl) => {
+        popupDirtyRef.current = true;
         setEditingPopupItem((prev) => (prev ? { ...prev, frameImage: uploadedUrl } : prev));
         setPopupAnnouncementDraft((prev) => ({
           ...prev,
@@ -6804,7 +6808,9 @@ export function AdminPortal({ onExitToStorefront, onDatabaseChanged }: AdminPort
                                   const file = e.target.files?.[0];
                                   e.target.value = '';
                                   if (!file) return;
+                                  profileDirtyRef.current = true;
                                   void handleFileUpload(file, (uploadedUrl) => {
+                                    profileDirtyRef.current = true;
                                     updateAboutPillarField(slot.pillarIdx, 'image', uploadedUrl);
                                   });
                                 }}

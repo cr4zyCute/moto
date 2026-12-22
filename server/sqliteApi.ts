@@ -3389,7 +3389,7 @@ function extFromImageMime(contentType: string): string {
   return 'jpg';
 }
 
-function saveImageBuffer(buf: Buffer, contentType: string, prefix: string): string {
+async function saveImageBuffer(buf: Buffer, contentType: string, prefix: string): Promise<string> {
   if (buf.length < 100) {
     throw new Error('Fetched image file was empty or invalid.');
   }
@@ -3400,7 +3400,7 @@ function saveImageBuffer(buf: Buffer, contentType: string, prefix: string): stri
   const finalName = `${prefix}-${Date.now()}-${randomBytes(3).toString('hex')}.${ext}`;
   const targetPath = path.join(UPLOADS_DIR, finalName);
   fs.writeFileSync(targetPath, buf);
-  void saveUploadedAssetToTurso(finalName, contentType || `image/${ext}`, buf);
+  await saveUploadedAssetToTurso(finalName, contentType || `image/${ext}`, buf);
   return `/uploads/${finalName}`;
 }
 
@@ -3481,7 +3481,7 @@ async function tryFetchAndSaveImage(imageUrl: string, prefix: string): Promise<s
   }
   const buf = Buffer.from(await res.arrayBuffer());
   if (buf.length <= 100) return null;
-  return saveImageBuffer(buf, contentType, prefix);
+  return await saveImageBuffer(buf, contentType, prefix);
 }
 
 async function resolveAndSaveRemoteImage(rawUrl: string): Promise<{ url: string; resolved: boolean }> {
@@ -3496,7 +3496,7 @@ async function resolveAndSaveRemoteImage(rawUrl: string): Promise<{ url: string;
   const dataMatch = trimmed.match(/^data:(image\/(?:png|jpeg|jpg|webp|gif));base64,(.+)$/i);
   if (dataMatch) {
     const buf = Buffer.from(dataMatch[2], 'base64');
-    return { url: saveImageBuffer(buf, dataMatch[1], 'paste'), resolved: true };
+    return { url: await saveImageBuffer(buf, dataMatch[1], 'paste'), resolved: true };
   }
 
   if (!/^https?:\/\//i.test(trimmed)) {
@@ -3528,7 +3528,7 @@ async function resolveAndSaveRemoteImage(rawUrl: string): Promise<{ url: string;
   const contentType = String(res.headers.get('content-type') || '').toLowerCase();
   if (res.ok && contentType.startsWith('image/')) {
     const buf = Buffer.from(await res.arrayBuffer());
-    return { url: saveImageBuffer(buf, contentType, 'url'), resolved: true };
+    return { url: await saveImageBuffer(buf, contentType, 'url'), resolved: true };
   }
 
   if (res.ok && contentType.includes('text/html')) {
@@ -4241,27 +4241,25 @@ async function importFacebookAlbum(
       let imgBuffer: Buffer | null = null;
       let imgContentType = 'image/jpeg';
 
-      // Download image buffer only if we need Vision OCR or Cloudinary upload (0 MB local disk!)
-      if (shouldUseVision || useCloudinary) {
-        try {
-          const imgRes = await fetch(fbImgUrl, {
-            headers: {
-              'User-Agent': CHROME_BROWSER_UA,
-              Accept: 'image/avif,image/webp,image/*,*/*;q=0.8',
-            },
-            redirect: 'follow',
-            signal: AbortSignal.timeout(15000),
-          });
-          if (imgRes.ok) {
-            imgContentType = String(imgRes.headers.get('content-type') || 'image/jpeg');
-            const buf = Buffer.from(await imgRes.arrayBuffer());
-            if (buf.length >= 100) {
-              imgBuffer = buf;
-            }
+      // Download image buffer once so it can be persisted permanently (Cloudinary or Turso-backed /uploads)
+      try {
+        const imgRes = await fetch(fbImgUrl, {
+          headers: {
+            'User-Agent': CHROME_BROWSER_UA,
+            Accept: 'image/avif,image/webp,image/*,*/*;q=0.8',
+          },
+          redirect: 'follow',
+          signal: AbortSignal.timeout(15000),
+        });
+        if (imgRes.ok) {
+          imgContentType = String(imgRes.headers.get('content-type') || 'image/jpeg');
+          const buf = Buffer.from(await imgRes.arrayBuffer());
+          if (buf.length >= 100) {
+            imgBuffer = buf;
           }
-        } catch {
-          // Keep /api/fb-photo proxy fallback
         }
+      } catch {
+        // Keep /api/fb-photo proxy fallback
       }
 
       if (useCloudinary && imgBuffer) {
@@ -4271,6 +4269,12 @@ async function importFacebookAlbum(
             imgContentType,
             'jmc-carmoto/products'
           );
+        } catch {
+          // Keep /api/fb-photo proxy fallback
+        }
+      } else if (imgBuffer) {
+        try {
+          finalImageUrl = await saveImageBuffer(imgBuffer, imgContentType, 'fb');
         } catch {
           // Keep /api/fb-photo proxy fallback
         }
@@ -4370,7 +4374,7 @@ async function importFacebookPost(rawUrl: string) {
   const slicedPhotos = meta.photoUrls.slice(0, 12);
   let finalImages: string[];
 
-  if (useCloudinary && slicedPhotos.length > 0) {
+  if (slicedPhotos.length > 0) {
     finalImages = await Promise.all(
       slicedPhotos.map(async (fbImgUrl, idx) => {
         try {
@@ -4390,17 +4394,17 @@ async function importFacebookPost(rawUrl: string) {
           if (buf.length < 100) {
             return `/api/fb-photo?post=${encodeURIComponent(trimmed)}&i=${idx}`;
           }
-          return await uploadBufferToCloudinary(buf, contentType, 'jmc-carmoto/products');
+          if (useCloudinary) {
+            return await uploadBufferToCloudinary(buf, contentType, 'jmc-carmoto/products');
+          }
+          return await saveImageBuffer(buf, contentType, 'fb');
         } catch {
           return `/api/fb-photo?post=${encodeURIComponent(trimmed)}&i=${idx}`;
         }
       })
     );
   } else {
-    // Fallback when Cloudinary keys are not yet configured in .env
-    finalImages = slicedPhotos.map(
-      (_, idx) => `/api/fb-photo?post=${encodeURIComponent(trimmed)}&i=${idx}`
-    );
+    finalImages = [];
   }
 
   const parsed = parseFacebookPostVehicle(meta.fullCaption, meta.ogTitle);
@@ -8607,6 +8611,7 @@ Return STRICT JSON with this exact schema:
         id,
         `Added short reel "${title.slice(0, 45)}"`
       );
+      await syncTablesToTursoNow(db, ['short_reels']);
       const inserted = db.prepare('SELECT * FROM short_reels WHERE id = ?').get(id) as Record<
         string,
         unknown
@@ -8682,6 +8687,7 @@ Return STRICT JSON with this exact schema:
         id,
         `Updated short reel "${title.slice(0, 45)}"`
       );
+      await syncTablesToTursoNow(db, ['short_reels']);
       const updated = db.prepare('SELECT * FROM short_reels WHERE id = ?').get(id) as Record<
         string,
         unknown
@@ -8711,6 +8717,7 @@ Return STRICT JSON with this exact schema:
         id,
         `Deleted short reel "${existing.title.slice(0, 45)}"`
       );
+      await syncTablesToTursoNow(db, ['short_reels']);
       sendJson(res, 200, { deletedId: id });
       return true;
     }
@@ -8866,6 +8873,7 @@ Return STRICT JSON with this exact schema:
         'main',
         `Updated website profile for "${siteName}"`
       );
+      await syncTablesToTursoNow(db, ['site_profile']);
       const updated = db
         .prepare("SELECT * FROM site_profile WHERE id = 'main'")
         .get() as Record<string, unknown>;
