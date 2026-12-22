@@ -1043,3 +1043,92 @@ export async function fetchLiveTursoAnalytics(): Promise<TursoCloudAnalytics> {
     };
   }
 }
+
+let uploadedAssetsTableReady = false;
+
+async function ensureUploadedAssetsTable(): Promise<void> {
+  if (!tursoConfig || uploadedAssetsTableReady) return;
+  await executeHranaPipeline([
+    {
+      sql: `CREATE TABLE IF NOT EXISTS uploaded_assets (
+        filename TEXT PRIMARY KEY,
+        mime_type TEXT NOT NULL,
+        data_base64 TEXT NOT NULL,
+        size_bytes INTEGER NOT NULL,
+        created_at TEXT NOT NULL
+      )`,
+    },
+  ]);
+  uploadedAssetsTableReady = true;
+}
+
+/**
+ * Persists an uploaded image file to Turso so ephemeral hosts (like Render free tier)
+ * never lose uploaded images across restarts or redeploys when Cloudinary is not configured.
+ */
+export async function saveUploadedAssetToTurso(
+  filename: string,
+  mimeType: string,
+  buffer: Buffer
+): Promise<boolean> {
+  if (!tursoConfig || !filename || buffer.length === 0) return false;
+  try {
+    await ensureUploadedAssetsTable();
+    const safeMime = mimeType.split(';')[0].trim().toLowerCase() || 'image/jpeg';
+    const dataBase64 = buffer.toString('base64');
+    const now = new Date().toISOString();
+    await executeHranaPipeline([
+      {
+        sql: `INSERT OR REPLACE INTO uploaded_assets (filename, mime_type, data_base64, size_bytes, created_at)
+              VALUES (?, ?, ?, ?, ?)`,
+        args: [
+          { type: 'text', value: filename },
+          { type: 'text', value: safeMime },
+          { type: 'text', value: dataBase64 },
+          { type: 'integer', value: String(buffer.length) },
+          { type: 'text', value: now },
+        ],
+      },
+    ]);
+    return true;
+  } catch (err) {
+    console.warn(
+      '[Turso] Failed to persist uploaded asset:',
+      sanitizeErrorMessage(err, tursoConfig.authToken)
+    );
+    return false;
+  }
+}
+
+/**
+ * Fetches an uploaded image file on-demand from Turso if it is missing from local disk.
+ */
+export async function fetchUploadedAssetFromTurso(
+  filename: string
+): Promise<{ buffer: Buffer; mimeType: string } | null> {
+  if (!tursoConfig || !filename) return null;
+  try {
+    await ensureUploadedAssetsTable();
+    const results = await executeHranaPipeline([
+      {
+        sql: 'SELECT mime_type, data_base64 FROM uploaded_assets WHERE filename = ? LIMIT 1',
+        args: [{ type: 'text', value: filename }],
+      },
+    ]);
+    const row = results[0]?.rows?.[0];
+    if (!row) return null;
+    const mimeType = String(fromHranaCell(row[0]) || 'image/jpeg');
+    const dataBase64 = String(fromHranaCell(row[1]) || '');
+    if (!dataBase64) return null;
+    return {
+      buffer: Buffer.from(dataBase64, 'base64'),
+      mimeType,
+    };
+  } catch (err) {
+    console.warn(
+      '[Turso] Failed to fetch uploaded asset:',
+      sanitizeErrorMessage(err, tursoConfig.authToken)
+    );
+    return null;
+  }
+}

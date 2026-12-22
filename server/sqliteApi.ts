@@ -10,9 +10,11 @@ import { normalizeMapLocations } from '../src/mapLocationsConfig.ts';
 import { normalizePopupAnnouncement } from '../src/popupAnnouncementConfig.ts';
 import {
   fetchLiveTursoAnalytics,
+  fetchUploadedAssetFromTurso,
   getTursoSyncStatus,
   initTursoCloudSync,
   isTursoConfigured,
+  saveUploadedAssetToTurso,
   scheduleTursoSync,
   syncTablesToTursoNow,
 } from './tursoSync.ts';
@@ -3398,6 +3400,7 @@ function saveImageBuffer(buf: Buffer, contentType: string, prefix: string): stri
   const finalName = `${prefix}-${Date.now()}-${randomBytes(3).toString('hex')}.${ext}`;
   const targetPath = path.join(UPLOADS_DIR, finalName);
   fs.writeFileSync(targetPath, buf);
+  void saveUploadedAssetToTurso(finalName, contentType || `image/${ext}`, buf);
   return `/uploads/${finalName}`;
 }
 
@@ -5029,6 +5032,23 @@ export async function handleApiRequest(req: IncomingMessage, res: ServerResponse
       });
       res.end(method === 'HEAD' ? undefined : buf);
       return true;
+    }
+    if (safeName) {
+      const restored = await fetchUploadedAssetFromTurso(safeName);
+      if (restored) {
+        try {
+          fs.writeFileSync(filePath, restored.buffer);
+        } catch {
+          // Non-fatal cache write failure
+        }
+        res.writeHead(200, {
+          'Content-Type': restored.mimeType || 'application/octet-stream',
+          'Content-Length': String(restored.buffer.length),
+          'Cache-Control': 'public, max-age=31536000, immutable',
+        });
+        res.end(method === 'HEAD' ? undefined : restored.buffer);
+        return true;
+      }
     }
   }
 
@@ -7280,6 +7300,7 @@ Return STRICT JSON with this exact schema:
       } else {
         const targetPath = path.join(UPLOADS_DIR, finalName);
         fs.writeFileSync(targetPath, buffer);
+        await saveUploadedAssetToTurso(finalName, match[1], buffer);
         publicUrl = `/uploads/${finalName}`;
       }
 
@@ -8336,6 +8357,7 @@ Return STRICT JSON with this exact schema:
         id,
         `Created slide ${bigNumber} ${headlineSuffix}`
       );
+      await syncTablesToTursoNow(db, ['hero_slides']);
       const inserted = db.prepare('SELECT * FROM hero_slides WHERE id = ?').get(id) as Record<
         string,
         unknown
@@ -8379,6 +8401,7 @@ Return STRICT JSON with this exact schema:
         orderedIds[0] || 'main',
         `Updated hero banner display order (${orderedIds.length} slides)`
       );
+      await syncTablesToTursoNow(db, ['hero_slides']);
       const rows = db
         .prepare('SELECT * FROM hero_slides ORDER BY sort_order ASC, rowid ASC')
         .all() as Array<Record<string, unknown>>;
@@ -8479,6 +8502,7 @@ Return STRICT JSON with this exact schema:
         id,
         `Updated slide ${bigNumber} ${headlineSuffix}`
       );
+      await syncTablesToTursoNow(db, ['hero_slides']);
       const updated = db.prepare('SELECT * FROM hero_slides WHERE id = ?').get(id) as Record<
         string,
         unknown
@@ -8516,6 +8540,7 @@ Return STRICT JSON with this exact schema:
         id,
         `Deleted slide ${existing.big_number} ${existing.headline_suffix}`
       );
+      await syncTablesToTursoNow(db, ['hero_slides']);
       sendJson(res, 200, { deletedId: id });
       return true;
     }

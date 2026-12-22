@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { handleApiRequest } from './sqliteApi.ts';
+import { fetchUploadedAssetFromTurso } from './tursoSync.ts';
 
 const PORT = Number(process.env.PORT || 3001);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -19,7 +20,13 @@ const MIME_TYPES: Record<string, string> = {
   '.json': 'application/json',
 };
 
-function tryServeUploadedFile(req: http.IncomingMessage, res: http.ServerResponse): boolean {
+async function tryServeUploadedFile(
+  req: http.IncomingMessage,
+  res: http.ServerResponse
+): Promise<boolean> {
+  const method = (req.method || 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') return false;
+
   const rawUrl = req.url || '/';
   let pathname = '/';
   try {
@@ -43,17 +50,41 @@ function tryServeUploadedFile(req: http.IncomingMessage, res: http.ServerRespons
     return true;
   }
 
-  if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) {
-    res.statusCode = 404;
-    res.end('Not found');
+  if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
+    const ext = path.extname(fullPath).toLowerCase();
+    const stat = fs.statSync(fullPath);
+    res.statusCode = 200;
+    res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+    res.setHeader('Content-Length', String(stat.size));
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    if (method === 'HEAD') {
+      res.end();
+    } else {
+      fs.createReadStream(fullPath).pipe(res);
+    }
     return true;
   }
 
-  const ext = path.extname(fullPath).toLowerCase();
-  res.statusCode = 200;
-  res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
-  res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-  fs.createReadStream(fullPath).pipe(res);
+  // Fallback: restore from Turso uploaded_assets if ephemeral disk was wiped
+  const safeName = path.basename(relPath);
+  const restored = await fetchUploadedAssetFromTurso(safeName);
+  if (restored) {
+    try {
+      fs.mkdirSync(PUBLIC_UPLOADS_DIR, { recursive: true });
+      fs.writeFileSync(path.join(PUBLIC_UPLOADS_DIR, safeName), restored.buffer);
+    } catch {
+      // Non-fatal cache write failure
+    }
+    res.statusCode = 200;
+    res.setHeader('Content-Type', restored.mimeType || 'application/octet-stream');
+    res.setHeader('Content-Length', String(restored.buffer.length));
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.end(method === 'HEAD' ? undefined : restored.buffer);
+    return true;
+  }
+
+  res.statusCode = 404;
+  res.end('Not found');
   return true;
 }
 
@@ -73,7 +104,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (tryServeUploadedFile(req, res)) {
+  if (await tryServeUploadedFile(req, res)) {
     return;
   }
 
